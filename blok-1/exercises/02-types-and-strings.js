@@ -11,7 +11,7 @@ console.log('Type van rawQuantityFromInput:', typeof rawQuantityFromInput);
 
 // Verraderlijk gedrag in JavaScript als je tekst en een getal optelt met +:
 const buggyQuantity = rawQuantityFromInput + 1;
-console.log('Zonder conversie ("2" + 1):', buggyQuantity);
+console.log('Zonder conversie (2 + 1):', buggyQuantity);
 
 // Draai dit bestand dan in de terminal met:
 // npx tsx blok-1/exercises/02-types-and-strings.js
@@ -22,3 +22,8 @@ console.log('Zonder conversie ("2" + 1):', buggyQuantity);
 // c) Bereken 'lineTotal' (unitPrice * updatedQuantity) en print het resultaat én het typeof naar de console.
 
 // Schrijf hieronder jouw code:
+const cleanQuantity = Number(rawQuantityFromInput);
+const updatedQuantity = cleanQuantity + 1;
+const lineTotal = unitPrice * updatedQuantity;
+console.log('Line Total:', lineTotal);
+console.log('Type van Line Total:', typeof lineTotal);
