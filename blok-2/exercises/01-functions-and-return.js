@@ -14,6 +14,8 @@
  * - Arrow functions: https://javascript.info/arrow-functions-basics
  */
 
+import { appendFile } from 'node:fs';
+
 // 1. PREDICT & INVESTIGATE: Wat is het verschil tussen onderstaande twee functies?
 function printTotalWrong(price, quantity) {
   console.log(price * quantity); // Print wel naar het scherm, maar geeft NIETS terug!
@@ -37,8 +39,22 @@ console.log('Waarde van rightResult:', rightResult); // 50
 // a) Schrijf een functie 'applyPercentageDiscount(amount, percentage)' die het bedrag NA korting teruggeeft (return!).
 //    Voorbeeld: applyPercentageDiscount(100, 15) geeft 85 terug; applyPercentageDiscount(50, 15) geeft 42.5 terug.
 //    (Rond dus niet af op hele euro's — formatEuro zorgt straks voor 2 decimalen.)
+
 // b) Schrijf een korte arrow function 'formatEuro' die van een getal een nette prijs maakt:
 //    const formatEuro = (amount) => ...  (bijv. "€85.00" met amount.toFixed(2))
-// c) Roep beide functies aan en print het eindresultaat.
 
+// c) Roep beide functies aan en print het eindresultaat.
 // Schrijf hieronder jouw code:
+function applyPercentageDiscount(amount, percentage) {
+  const discount = amount * (percentage / 100);
+  const finalPrice = amount - discount;
+
+  return finalPrice;
+}
+
+const formatEuro = (amount) => `€${amount.toFixed(2)}`;
+console.log(formatEuro(applyPercentageDiscount(111, 10)));
+const result = applyPercentageDiscount(58, 12);
+const formattedResult = formatEuro(result);
+
+console.log('finalPrice:', formattedResult);
