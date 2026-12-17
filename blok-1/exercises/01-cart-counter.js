@@ -33,3 +33,4 @@ const unitPrice = 49.95;
 cartQuantity += 2;
 const cartMessage = `${cartQuantity}x ${productName} in winkelmand (€${unitPrice} per stuk)`;
 console.log(cartMessage);
+car ttttt
