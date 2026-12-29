@@ -13,7 +13,7 @@
 
 // Verander deze testwaarden gerust om verschillende situaties (edge cases!) te testen:
 const stock = 4;
-const requestedQuantity = -3;
+const requestedQuantity = 4;
 const isAccountBlocked = false;
 
 // 1. WORKED EXAMPLE: Logische operatoren combineren
