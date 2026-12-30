@@ -58,7 +58,13 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   //     - Is priceAfterDiscount >= 50? Gratis verzending: 0!
   //     - Anders betaalt de klant 4.95 verzendkosten.
   let shippingCost = 0;
-  // TODO: Schrijf hier zelf de if / else if / else voor shippingCost:
+    if (priceAfterDiscount === 0) {
+    shippingCost = 0;
+  } else if (priceAfterDiscount >= 50) {
+    shippingCost = 0;
+  } else {
+    shippingCost = 4.95;
+  }
 
   const finalTotal = priceAfterDiscount + shippingCost;
 
@@ -66,9 +72,12 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   //     - Als finalTotal === 0: "Je winkelmandje bij CodeCart is leeg."
   //     - Anders bijv.: "Bestelling van 2 artikel(en) — Eindtotaal: €54.90"
   //       Tip: met finalTotal.toFixed(2) toon je altijd netjes 2 decimalen!
-  let summaryText = 'TODO: Vul summaryText in checkoutRules.js';
-  // TODO: Schrijf hier de if / else voor summaryText:
-
+    let summaryText = '';
+  if (finalTotal === 0) {
+    summaryText = 'Je winkelmandje bij CodeCart is leeg.';
+  } else {
+    summaryText = `Bestelling van ${quantity} artikel(en) — Eindtotaal: €${finalTotal.toFixed(2)}`;
+  }
   // =========================================================================
   // BONUS / STRETCH (OPTIONEEL) — Wat als quantity > stock?
   // =========================================================================
