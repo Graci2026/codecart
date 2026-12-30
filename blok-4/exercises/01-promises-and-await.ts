@@ -29,6 +29,8 @@ async function runDemo(): Promise<void> {
   // 2. JOUW BEURT (TODO):
   // Roep `calculateWarehouseReadyMessage('Mechanisch Toetsenbord')` nog eens aan,
   // maar nu MÉT `await`, sla het resultaat op in `readyText` en print deze!
+  const readyText = await calculateWarehouseReadyMessage('Mechanisch Toetsenbord');
+  console.log('Met await krijg je de echte tekst:', readyText);
 }
 
 runDemo();

@@ -20,8 +20,7 @@
  * Geeft alleen producten terug die op voorraad zijn (stock > 0).
  */
 export function getAvailableProducts(products) {
-  // TODO: Pas 'true' aan zodat alleen producten met product.stock > 0 overblijven
-  return products.filter((product) => true);
+  return products.filter((product) => product.stock > 0);
 }
 
 // ============================================================================
@@ -32,8 +31,7 @@ export function getAvailableProducts(products) {
  * Hint: Welke methode geeft één los object (of undefined) terug i.p.v. een lijst: .filter() of .find()?
  */
 export function findProductById(products, targetId) {
-  // TODO: Zoek en return het product waarbij product.id === targetId
-  return undefined;
+  return products.find((product) => product.id === targetId);
 }
 
 /**
@@ -44,8 +42,7 @@ export function searchProductsByCategory(products, categoryName) {
   if (!categoryName || categoryName === 'Alle') {
     return products;
   }
-  // TODO: Gebruik .filter() om alleen producten met product.category === categoryName terug te geven
-  return products;
+  return products.filter((product) => product.category === categoryName);
 }
 
 // ============================================================================
@@ -62,13 +59,15 @@ export function getCartSummary(cartItems) {
   let itemCount = 0;
   let subtotal = 0;
 
-  // TODO: Loop met `for (const item of cartItems)` door het mandje
-  //       en tel quantity en (price * quantity) op.
+  for (const item of cartItems) {
+    itemCount += item.quantity;
+    subtotal += item.price * item.quantity;
+  }
 
   return {
     itemCount,
     subtotal,
-    freeShipping: false // TODO: maak dit true vanaf €50,-
+    freeShipping: subtotal >= 50
   };
 }
 
@@ -82,6 +81,14 @@ export function getCartSummary(cartItems) {
  * categorie de korting krijgen.
  */
 export function applyCategoryDiscount(cartItems, category, percentage) {
-  // TODO (optioneel): Bereken het subtotaal met korting op alleen `item.category === category`
-  return 0;
+  let total = 0;
+  for (const item of cartItems) {
+    const lineTotal = item.price * item.quantity;
+    if (item.category === category) {
+      total += lineTotal - lineTotal * (percentage / 100);
+    } else {
+      total += lineTotal;
+    }
+  }
+  return total;
 }

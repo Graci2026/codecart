@@ -85,5 +85,30 @@ check(
 // 2. Bodem op €0: pas op `smallCart` (€20) een geldige `'fixed'` coupon van €100 toe
 //    en controleer dat het eindbedrag exact `0` is (en niet `-80`!).
 
+const emptyCart = new ShoppingCart('leeg@codecart.nl');
+let emptyCartThrewError = false;
+try {
+  emptyCart.applyCoupon(validPercentCoupon);
+} catch {
+  emptyCartThrewError = true;
+}
+check(
+  'Extra: applyCoupon gooit een Error bij een lege winkelmand',
+  emptyCartThrewError,
+  'Controleer in applyCoupon of this.getSubtotal() === 0.'
+);
+
+const bigCouponTotal = smallCart.applyCoupon({
+  code: 'MEGA100',
+  type: 'fixed',
+  value: 100,
+  isExpired: false
+});
+check(
+  'Extra: coupon van €100 op €20 geeft €0 en geen negatief bedrag',
+  bigCouponTotal === 0,
+  'Gebruik Math.max(0, subtotal - discount).'
+);
+
 console.log(`\nScore Blok 3: ${passed}/${passed + failed} checks geslaagd.\n`);
 if (failed > 0) process.exitCode = 1;

@@ -114,6 +114,42 @@ async function runChecks(): Promise<void> {
   // 3. (Stretch Goal): test `await service.findAlternativeProducts(mouse, [mouse, keyboard, outOfWarehouseProduct])`
   //    en controleer dat alleen `keyboard` (zelfde categorie, ander id, stock > 0) terugkomt.
 
+  const boundaryResult = await service.validateAndCheckout({
+    customerEmail: 'test@codecart.nl',
+    items: [{ product: mouse, quantity: 5 }], // precies €250
+    paymentMethod: 'achteraf'
+  });
+  check(
+    'Extra: achteraf betalen bij exact €250 wordt geweigerd',
+    boundaryResult.status === 'failed' && boundaryResult.paidAmount === 0,
+    'Gebruik totalAmount >= 250.'
+  );
+
+  const creditcardResult = await service.validateAndCheckout({
+    customerEmail: 'test@codecart.nl',
+    items: [
+      { product: keyboard, quantity: 10 }, // €1000
+      { product: mouse, quantity: 1 } // €50
+    ],
+    paymentMethod: 'creditcard'
+  });
+  check(
+    'Extra: creditcard boven €1000 wordt geweigerd',
+    creditcardResult.status === 'failed' && creditcardResult.message.includes('Creditcard-limiet'),
+    'Roep simulatePaymentStep aan met await binnen try / catch.'
+  );
+
+  const alternatives = await service.findAlternativeProducts(mouse, [
+    mouse,
+    keyboard,
+    outOfWarehouseProduct
+  ]);
+  check(
+    'Extra: findAlternativeProducts geeft alleen het toetsenbord terug',
+    alternatives.length === 1 && alternatives[0].id === keyboard.id,
+    'Filter op dezelfde categorie, een ander id en stock > 0.'
+  );
+
   console.log(`\nScore Blok 4: ${passed}/${passed + failed} checks geslaagd.\n`);
   if (failed > 0) process.exitCode = 1;
 }

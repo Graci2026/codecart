@@ -68,8 +68,7 @@ export class ShoppingCart {
   // STAP 2 — FADED GUIDANCE: Verwijder een artikel op basis van productId
   // =========================================================================
   removeItemById(productId: number): void {
-    // TODO: Gebruik `this.items = this.items.filter(...)` zodat alleen items
-    //       overblijven waarvan `item.product.id !== productId`
+    this.items = this.items.filter((item) => item.product.id !== productId);
   }
 
   // =========================================================================
@@ -84,8 +83,15 @@ export class ShoppingCart {
    *    en roep `return this.getFinalTotal();` aan zodat je de kortingsformule maar op 1 plek schrijft!).
    */
   applyCoupon(coupon: Coupon): number {
-    // TODO: Implementeer de controles (throw new Error), sla activeCoupon op en return het eindbedrag
-    return this.getSubtotal();
+    if (coupon.isExpired) {
+      throw new Error(`Kortingscode ${coupon.code} is verlopen.`);
+    }
+    if (this.getSubtotal() === 0) {
+      throw new Error('Kan geen kortingscode toepassen op een lege winkelmand.');
+    }
+
+    this.activeCoupon = coupon;
+    return this.getFinalTotal();
   }
 
   /**
@@ -96,15 +102,24 @@ export class ShoppingCart {
    * - Zorg dat het eindbedrag nooit onder `0` duikt (bijv. met `Math.max(0, subtotal - discount)`).
    */
   getFinalTotal(): number {
-    // TODO: Bereken het eindbedrag rekening houdend met `this.activeCoupon`
-    return this.getSubtotal();
+    const subtotal = this.getSubtotal();
+    if (!this.activeCoupon || subtotal === 0) {
+      return subtotal;
+    }
+
+    let discount = 0;
+    if (this.activeCoupon.type === 'percentage') {
+      discount = subtotal * (this.activeCoupon.value / 100);
+    } else {
+      discount = this.activeCoupon.value;
+    }
+    return Math.max(0, subtotal - discount);
   }
 
   /**
    * Geeft `true` terug als `this.getFinalTotal() >= 50`, anders `false`.
    */
   isEligibleForFreeShipping(): boolean {
-    // TODO: Pas aan zodat bedragen vanaf €50,- recht geven op gratis verzending
-    return false;
+    return this.getFinalTotal() >= 50;
   }
 }

@@ -152,5 +152,17 @@ check(
 // 2. Bonus-check `applyCategoryDiscount`: controleer dat `bonusResult` hierboven bij 10% korting
 //    op alleen `'Accessoires'` (€80 -> €72, plus €20 kabel zonder korting) exact `92` oplevert.
 
+const justBelowSummary = getCartSummary([{ id: 105, name: 'Kabel', price: 49.99, quantity: 1 }]);
+check(
+  'Extra: net onder de grens (€49.99) geeft freeShipping: false',
+  justBelowSummary.freeShipping === false,
+  'Gratis verzending geldt pas vanaf €50.'
+);
+check(
+  'Extra: applyCategoryDiscount geeft alleen korting op Accessoires (€72 + €20 = €92)',
+  bonusResult === 92,
+  'Geef alleen korting als item.category === category.'
+);
+
 console.log(`\nScore Blok 2: ${passed}/${passed + failed} checks geslaagd.\n`);
 if (failed > 0) process.exitCode = 1;

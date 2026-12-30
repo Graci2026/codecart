@@ -150,5 +150,19 @@ check(
 //    als je de Bonus hebt gemaakt, wordt bij quantity > stock maximaal stock (4x = €80 -> €72)
 //    berekend óf een voorraadwaarschuwing in summaryText getoond?
 
+const justBelowOrder = evaluateOrder(49.99, 1, 10, true);
+check(
+  'Extra: net onder de grens (€49.99) geen korting, wel €4.95 verzendkosten',
+  justBelowOrder.discountAmount === 0 &&
+    justBelowOrder.shippingCost === 4.95 &&
+    justBelowOrder.finalTotal.toFixed(2) === '54.94',
+  'Korting en gratis verzending gelden pas vanaf €50.'
+);
+check(
+  'Extra: voorraadwaarschuwing in summaryText bij quantity > stock',
+  overflowOrder !== null && overflowOrder.summaryText.includes('maar 4 stuks op voorraad'),
+  'Controleer quantity > stock in Stap 3b.'
+);
+
 console.log(`\nScore Blok 1: ${passed}/${passed + failed} checks geslaagd.\n`);
 if (failed > 0) process.exitCode = 1;

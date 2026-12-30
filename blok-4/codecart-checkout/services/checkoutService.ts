@@ -93,13 +93,54 @@ export class CheckoutService {
    *    - `message`: een duidelijke bevestigingstekst voor de klant
    */
   async validateAndCheckout(input: CheckoutInput): Promise<OrderConfirmation> {
-    // TODO: Bouw hier zelfstandig de volledige asynchrone checkout-stroom (met try / catch)!
-    return {
-      orderNumber: 'N/A',
-      paidAmount: 0,
-      status: 'failed',
-      message: 'TODO: Implementeer validateAndCheckout in checkoutService.ts'
-    };
+    try {
+      // 1 + 2. Alleen geldige aantallen overhouden en controleren of er iets overblijft
+      const validItems = input.items.filter((item) => item.quantity > 0);
+      if (validItems.length === 0) {
+        throw new Error('Winkelmand is leeg.');
+      }
+
+      // 3. Voorraad per artikel controleren
+      for (const item of validItems) {
+        const inStock = await verifyStockInWarehouse(item.product.id, item.quantity);
+        if (!inStock) {
+          throw new Error(`Helaas, ${item.product.name} is niet voldoende op voorraad.`);
+        }
+      }
+
+      // 4. Totaalbedrag berekenen, plus eventueel cadeauverpakking
+      let totalAmount = 0;
+      for (const item of validItems) {
+        totalAmount += item.product.price * item.quantity;
+      }
+      if (input.giftWrap === true) {
+        totalAmount += 2.95;
+      }
+
+      // 5. Achteraf betalen mag alleen onder €250
+      if (input.paymentMethod === 'achteraf' && totalAmount >= 250) {
+        throw new Error('Achteraf betalen mag alleen onder €250,-');
+      }
+
+      // 6. Betalen
+      await simulatePaymentStep(totalAmount, input.paymentMethod);
+
+      // 7. Bevestiging teruggeven
+      return {
+        orderNumber: `CC-${Date.now()}`,
+        paidAmount: totalAmount,
+        status: 'confirmed',
+        message: `Bestelling bevestigd! Betaald: €${totalAmount.toFixed(2)}`
+      };
+    } catch (error) {
+      // Elke fout hierboven komt hier uit en wordt een nette 'failed'-bevestiging
+      return {
+        orderNumber: 'N/A',
+        paidAmount: 0,
+        status: 'failed',
+        message: error instanceof Error ? error.message : 'Er ging iets mis bij het afrekenen.'
+      };
+    }
   }
 
   // =========================================================================
@@ -113,7 +154,11 @@ export class CheckoutService {
    */
   async findAlternativeProducts(soldOutProduct: Product, catalog: Product[]): Promise<Product[]> {
     await wait(200);
-    // Optionele bonus:
-    return [];
+    return catalog.filter(
+      (product) =>
+        product.category === soldOutProduct.category &&
+        product.id !== soldOutProduct.id &&
+        product.stock > 0
+    );
   }
 }

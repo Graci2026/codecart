@@ -32,7 +32,17 @@ async function validateGiftCardBalance(cardCode: string, requiredAmount: number)
 //    zodat het programma netjes "Betaling geweigerd: ..." print i.p.v. te crashen!
 
 async function testGiftCards(): Promise<void> {
-  // TODO: Vul hier je async/await + try/catch code in
+  const approvedText = await validateGiftCardBalance('CADEAU-50', 25);
+  console.log(approvedText);
+
+  try {
+    const emptyCardText = await validateGiftCardBalance('LEEG-000', 25);
+    console.log(emptyCardText);
+  } catch (error) {
+    if (error instanceof Error) {
+      console.log(`Betaling geweigerd: ${error.message}`);
+    }
+  }
 }
 
 testGiftCards();

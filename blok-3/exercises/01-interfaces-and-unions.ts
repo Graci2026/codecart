@@ -46,3 +46,32 @@ console.log(formatWelcomeBanner(demoCustomer));
 //    - trackingCode?: string (optioneel!)
 // c) Schrijf een getypeerde functie 'describeOrder(order: OrderSummary): string'
 //    en test bewust wat Error Lens doet als je status: 'verloren' probeert mee te geven!
+type OrderStatus = 'draft' | 'paid' | 'shipped';
+
+interface OrderSummary {
+  orderId: string;
+  totalAmount: number;
+  status: OrderStatus;
+  trackingCode?: string;
+}
+
+function describeOrder(order: OrderSummary): string {
+  const text = `Bestelling ${order.orderId}: €${order.totalAmount.toFixed(2)} (${order.status})`;
+  if (order.trackingCode) {
+    return `${text} — Track & trace: ${order.trackingCode}`;
+  }
+  return text;
+}
+
+console.log(describeOrder({ orderId: 'CC-1001', totalAmount: 49.95, status: 'paid' }));
+console.log(
+  describeOrder({
+    orderId: 'CC-1002',
+    totalAmount: 119,
+    status: 'shipped',
+    trackingCode: '3SABC123'
+  })
+);
+
+// EXPERIMENT: haal de `//` hieronder weg en Error Lens geeft een fout, want 'verloren' is geen OrderStatus.
+// describeOrder({ orderId: 'CC-1003', totalAmount: 10, status: 'verloren' });

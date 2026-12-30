@@ -42,3 +42,13 @@ const catalog = [
 //    het origineel in `catalog` aan te passen, en controleer dit met `console.log`.
 
 // Schrijf hieronder jouw code:
+// a) Eerst filteren, daarna alleen de namen overhouden
+const affordableInStockNames = catalog
+  .filter((product) => product.stock > 0 && product.price < 80)
+  .map((product) => product.name);
+console.log('Op voorraad en onder €80:', affordableInStockNames);
+
+// b) Uitverkochte testvariant; het origineel blijft hetzelfde
+const soldOutVariant = { ...catalog[0], stock: 0 };
+console.log('Voorraad testvariant:', soldOutVariant.stock); // 0
+console.log('Voorraad origineel:', catalog[0].stock); // 5

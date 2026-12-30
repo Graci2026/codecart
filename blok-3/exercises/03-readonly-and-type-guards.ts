@@ -50,3 +50,19 @@ console.log(describePayment({ ok: false, reason: 'Onvoldoende saldo' }));
 //    - Bij `available: false` met `restockDate` -> bijv. "Uitverkocht — verwacht op 20-12-2026"
 //    - Bij `available: false` zonder `restockDate` -> "Tijdelijk uitverkocht"
 // c) Test alle drie de varianten met `console.log` en controleer met `npm run typecheck`.
+type StockCheckResult =
+  { available: true; remaining: number } | { available: false; restockDate?: string };
+
+function formatStockCheck(result: StockCheckResult): string {
+  if (result.available) {
+    return `Op voorraad (nog ${result.remaining} stuks)`;
+  }
+  if (result.restockDate) {
+    return `Uitverkocht — verwacht op ${result.restockDate}`;
+  }
+  return 'Tijdelijk uitverkocht';
+}
+
+console.log(formatStockCheck({ available: true, remaining: 4 }));
+console.log(formatStockCheck({ available: false, restockDate: '20-12-2026' }));
+console.log(formatStockCheck({ available: false }));

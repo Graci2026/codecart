@@ -48,14 +48,13 @@ const displayedCode = couponCode || 'Geen kortingscode ingevuld';
 console.log('Getoonde code:', displayedCode);
 
 // c) Schrijf hieronder een eigen testgeval met `&&` of `||` (bijv. toegang tot een korting):
-const item1 = "25";
+const item1 = 25;
 const item2 = 7;
 const isLid = true;
 
 const totaal = item1 + item2;
-const krijgtKorting = totaal > 30 && isLid;
+const krijgtKorting = totaal >= 30 && isLid;
 
 const verwacht = true;
 console.log(`Krijgt korting:`, krijgtKorting);
 console.log(`Geslaagd:`, krijgtKorting === verwacht);
-

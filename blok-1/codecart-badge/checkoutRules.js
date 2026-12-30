@@ -58,7 +58,7 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   //     - Is priceAfterDiscount >= 50? Gratis verzending: 0!
   //     - Anders betaalt de klant 4.95 verzendkosten.
   let shippingCost = 0;
-    if (priceAfterDiscount === 0) {
+  if (priceAfterDiscount === 0) {
     shippingCost = 0;
   } else if (priceAfterDiscount >= 50) {
     shippingCost = 0;
@@ -67,21 +67,17 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   }
 
   const finalTotal = priceAfterDiscount + shippingCost;
-  const itemACents = Math.round(itemA * 100);
-const itemBCents = Math.round(itemB * 100);
-
-const totalCents = itemACents + itemBCents;
-
-console.log('Totaal in centen:', totalCents);
-console.log('Is het totaal exact 30 cent?', totalCents === 30);
 
   // 3b. Maak met backticks (`...`) een nette samenvatting in 'summaryText':
   //     - Als finalTotal === 0: "Je winkelmandje bij CodeCart is leeg."
   //     - Anders bijv.: "Bestelling van 2 artikel(en) — Eindtotaal: €54.90"
   //       Tip: met finalTotal.toFixed(2) toon je altijd netjes 2 decimalen!
-    let summaryText = '';
+  let summaryText = '';
   if (finalTotal === 0) {
     summaryText = 'Je winkelmandje bij CodeCart is leeg.';
+  } else if (quantity > stock) {
+    // Bonus: waarschuwing als de klant meer bestelt dan er op voorraad is
+    summaryText = `Let op: er zijn maar ${stock} stuks op voorraad, je vroeg er ${quantity}.`;
   } else {
     summaryText = `Bestelling van ${quantity} artikel(en) — Eindtotaal: €${finalTotal.toFixed(2)}`;
   }

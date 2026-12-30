@@ -48,3 +48,20 @@ function reserveStock(productId: number, requestedQty: number): string {
 // print met `if (error instanceof Error) { console.log(error.message); }`.
 
 console.log('Test jouw try / catch hieronder:');
+// Elke aanroep heeft een eigen try / catch. In één gezamenlijk blok zou de tweede
+// aanroep worden overgeslagen zodra de eerste een fout gooit.
+try {
+  console.log(reserveStock(2, 1)); // Uitverkocht: gooit een Error
+} catch (error) {
+  if (error instanceof Error) {
+    console.log(error.message);
+  }
+}
+
+try {
+  console.log(reserveStock(1, 2)); // Lukt: er zijn er 4 op voorraad
+} catch (error) {
+  if (error instanceof Error) {
+    console.log(error.message);
+  }
+}
