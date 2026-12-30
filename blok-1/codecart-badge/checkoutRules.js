@@ -67,6 +67,13 @@ export function evaluateOrder(unitPrice, quantity, stock, hasDiscountCode) {
   }
 
   const finalTotal = priceAfterDiscount + shippingCost;
+  const itemACents = Math.round(itemA * 100);
+const itemBCents = Math.round(itemB * 100);
+
+const totalCents = itemACents + itemBCents;
+
+console.log('Totaal in centen:', totalCents);
+console.log('Is het totaal exact 30 cent?', totalCents === 30);
 
   // 3b. Maak met backticks (`...`) een nette samenvatting in 'summaryText':
   //     - Als finalTotal === 0: "Je winkelmandje bij CodeCart is leeg."
